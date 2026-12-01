@@ -1,0 +1,35 @@
+name: Publish NuGet template
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Build solution
+        run: dotnet build Emplyee.slnx --configuration Release
+      - name: Pack template
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          dotnet pack MicroserviceTemplate.Template.csproj \
+            --configuration Release \
+            --output ./artifacts \
+            -p:PackageVersion="$VERSION"
+      - name: Publish to NuGet
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          dotnet nuget push ./artifacts/*.nupkg \
+            --api-key "$NUGET_API_KEY" \
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate

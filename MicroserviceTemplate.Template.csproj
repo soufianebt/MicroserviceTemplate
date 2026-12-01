@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <PackageId>MicroserviceTemplate.Template</PackageId>
+    <PackageVersion>1.0.0</PackageVersion>
+    <Title>MicroserviceTemplate</Title>
+    <Authors>soufianebt</Authors>
+    <Description>A layered .NET microservice project template.</Description>
+    <PackageTags>dotnet-new;templates;microservice</PackageTags>
+    <PackageProjectUrl>https://github.com/soufianebt/MicroserviceTemplate</PackageProjectUrl>
+    <PackageType>Template</PackageType>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <ContentTargetFolders>content</ContentTargetFolders>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="**/*"
+             Exclude=".git/**;.github/**;bin/**;obj/**;artifacts/**;content/**;MicroserviceTemplate.Template.csproj;**/bin/**;**/obj/**">
+      <PackagePath>content/MicroserviceTemplate/%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+    </Content>
+    <Content Include="content/MicroserviceTemplate/.template.config/template.json"
+             PackagePath="content/MicroserviceTemplate/.template.config/template.json" />
+  </ItemGroup>
+
+</Project>
