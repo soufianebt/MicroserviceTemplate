@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "identity": "soufianebt.MicroserviceTemplate",
+  "name": "Microservice template",
+  "shortName": "microservice",
+  "sourceName": "Emplyee",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  }
+}
